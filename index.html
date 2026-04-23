@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Albatros — Saint-Briac-sur-Mer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #1a4a6b;
+    --deep: #0d2e42;
+    --wave: #2d7aa8;
+    --foam: #e8f4f8;
+    --sand: #d4b896;
+    --sand-light: #f5ede0;
+    --gold: #c4943a;
+    --white: #fdfaf6;
+    --text-dark: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--deep); font-family: 'Cormorant Garamond', serif; color: var(--white); min-height: 100vh; overflow-x: hidden; }
+  .ocean-bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 20% 80%, rgba(45,122,168,0.25) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(26,74,107,0.4) 0%, transparent 60%), linear-gradient(180deg, #0d2e42 0%, #1a4a6b 40%, #0d2e42 100%); }
+  .waves { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; z-index: 1; opacity: 0.35; }
+  .waves svg { width: 200%; animation: waveMove 12s linear infinite; }
+  @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .texture { position: fixed; inset: 0; z-index: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 32px 32px; }
+  header { position: relative; z-index: 10; text-align: center; padding: 3rem 1.5rem 2rem; border-bottom: 1px solid rgba(196,148,58,0.3); }
+  .albatros-svg { width: 140px; height: auto; margin-bottom: 1rem; filter: drop-shadow(0 0 20px rgba(196,148,58,0.4)); animation: soar 6s ease-in-out infinite; }
+  @keyframes soar { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+  .restaurant-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 700; letter-spacing: 0.05em; color: var(--white); text-shadow: 0 2px 30px rgba(196,148,58,0.5); line-height: 1; }
+  .restaurant-name span { font-style: italic; color: var(--gold); }
+  .location { font-family: 'Josefin Sans', sans-serif; font-size: 0.75rem; font-weight: 200; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sand); margin-top: 0.6rem; opacity: 0.8; }
+  .divider-gold { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1.2rem auto; }
+  .lang-bar { position: relative; z-index: 10; display: flex; justify-content: center; gap: 0.5rem; padding: 1.2rem 1rem; background: rgba(13,46,66,0.7); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(196,148,58,0.2); }
+  .lang-btn { font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.5rem 1.4rem; border: 1px solid rgba(196,148,58,0.4); background: transparent; color: var(--sand); cursor: pointer; transition: all 0.3s ease; border-radius: 2px; }
+  .lang-btn:hover, .lang-btn.active { background: var(--gold); border-color: var(--gold); color: var(--deep); font-weight: 400; }
+  .lang-btn .flag { font-size: 1rem; margin-right: 0.4rem; }
+  .menu-page { display: none; }
+  .menu-page.active { display: block; }
+  main { position: relative; z-index: 10; max-width: 700px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+  .menu-section { margin-bottom: 2.5rem; animation: fadeUp 0.5s ease forwards; opacity: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .menu-section:nth-child(1) { animation-delay: 0.05s; }
+  .menu-section:nth-child(2) { animation-delay: 0.1s; }
+  .menu-section:nth-child(3) { animation-delay: 0.15s; }
+  .menu-section:nth-child(4) { animation-delay: 0.2s; }
+  .menu-section:nth-child(5) { animation-delay: 0.25s; }
+  .menu-section:nth-child(6) { animation-delay: 0.3s; }
+  .menu-section:nth-child(7) { animation-delay: 0.35s; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(196,148,58,0.25); display: flex; align-items: center; gap: 0.6rem; }
+  .section-title::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed rgba(255,255,255,0.07); transition: background 0.2s; }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:hover { background: rgba(196,148,58,0.05); border-radius: 4px; padding-left: 6px; }
+  .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: var(--white); flex: 1; line-height: 1.3; }
+  .item-sub { font-size: 0.8rem; color: rgba(255,255,255,0.45); font-style: italic; display: block; margin-top: 0.1rem; }
+  .item-price { font-family: 'Josefin Sans', sans-serif; font-size: 0.88rem; font-weight: 300; color: var(--sand); white-space: nowrap; letter-spacing: 0.05em; }
+  .flavors { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 0.25rem; line-height: 1.5; }
+  footer { position: relative; z-index: 10; text-align: center; padding: 2rem 1rem; border-top: 1px solid rgba(196,148,58,0.2); font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
+  .vbf-badge { display: inline-block; border: 1px solid rgba(196,148,58,0.4); color: var(--gold); font-size: 0.65rem; letter-spacing: 0.15em; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="ocean-bg"></div>
+<div class="texture"></div>
+<div class="waves">
+  <svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,60 C150,100 350,0 600,60 C850,120 1050,20 1200,60 L1200,120 L0,120 Z" fill="rgba(45,122,168,0.6)"/>
+    <path d="M0,80 C200,40 400,110 600,80 C800,50 1000,90 1200,70 L1200,120 L0,120 Z" fill="rgba(26,74,107,0.5)"/>
+  </svg>
+</div>
+<header>
+  <svg class="albatros-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="55" rx="28" ry="12" fill="white" opacity="0.95"/>
+    <path d="M72,52 C55,40 20,35 2,42 C18,44 40,50 60,55 Z" fill="white" opacity="0.9"/>
+    <path d="M72,55 C55,52 20,52 2,50 C18,52 40,56 62,58 Z" fill="rgba(255,255,255,0.5)"/>
+    <path d="M128,52 C145,40 180,35 198,42 C182,44 160,50 140,55 Z" fill="white" opacity="0.9"/>
+    <path d="M128,55 C145,52 180,52 198,50 C182,52 160,56 138,58 Z" fill="rgba(255,255,255,0.5)"/>
+    <ellipse cx="100" cy="44" rx="10" ry="8" fill="white"/>
+    <path d="M110,44 L122,47 L110,50 Z" fill="#c4943a"/>
+    <circle cx="105" cy="43" r="2" fill="#1a4a6b"/>
+    <circle cx="105" cy="43" r="0.8" fill="white"/>
+    <path d="M72,60 C80,68 90,70 100,67 C90,65 78,63 72,60 Z" fill="white" opacity="0.7"/>
+  </svg>
+  <h1 class="restaurant-name">L'<span>Albatros</span></h1>
+  <div class="location">⚓ Saint-Briac-sur-Mer · Côte d'Émeraude · Bretagne</div>
+  <div class="divider-gold"></div>
+</header>
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="switchLang('fr',this)"><span class="flag">🇫🇷</span> Français</button>
+  <button class="lang-btn" onclick="switchLang('en',this)"><span class="flag">🇬🇧</span> English</button>
+  <button class="lang-btn" onclick="switchLang('de',this)"><span class="flag">🇩🇪</span> Deutsch</button>
+</div>
+
+<div id="menu-fr" class="menu-page active">
+<main>
+  <div class="menu-section">
+    <div class="section-title">À partager</div>
+    <div class="menu-item"><div class="item-name">Assiette Apéro</div><div class="item-price">15,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Rillette de Thon Maison</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Beignets de Calamars (×6)</div><div class="item-price">7,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Huîtres de Cancale</div>
+    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">11,00 €</div></div>
+    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">15,00 €</div></div>
+    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">19,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Moules Frites</div>
+    <div class="menu-item"><div class="item-name">Marinière</div><div class="item-price">16,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Crème</div><div class="item-price">18,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">19,50 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Plats</div>
+    <div class="menu-item"><div class="item-name">Carpaccio de Bœuf <span class="item-sub">* VBF · frites</span></div><div class="item-price">17,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Gambas à la Plancha <span class="item-sub">riz</span></div><div class="item-price">23,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">17,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Galette Complète <span class="item-sub">salade</span></div><div class="item-price">13,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">frites · salade</span></div><div class="item-price">18,50 €</div></div>
+    <div class="menu-item"><div class="item-name">Bavette Fondue d'Échalote <span class="item-sub">frites · salade</span></div><div class="item-price">23,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Salade Caesar</div><div class="item-price">17,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Desserts</div>
+    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">boule de glace · chantilly</span></div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">glace vanille · chantilly</span></div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Café Gourmand</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Thé Gourmand</div><div class="item-price">10,95 €</div></div>
+    <div class="menu-item"><div class="item-name">Coupes Glacées <span class="item-sub">à partir de</span></div><div class="item-price">7,50 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Glaces</div>
+    <div class="menu-item"><div class="item-name">1 boule</div><div class="item-price">3,00 €</div></div>
+    <div class="menu-item"><div class="item-name">2 boules</div><div class="item-price">5,00 €</div></div>
+    <div class="menu-item"><div class="item-name">3 boules</div><div class="item-price">7,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Supplément Chantilly</div><div class="item-price">1,00 €</div></div>
+    <p class="flavors">Vanille · Chocolat · Rhum-Raisins · Cassis · Citron · Fraise · Menthe Chocolat · Caramel Beurre Salé</p>
+  </div>
+  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — Viande Bovine Française</div></div>
+</main>
+</div>
+
+<div id="menu-en" class="menu-page">
+<main>
+  <div class="menu-section">
+    <div class="section-title">Starters &amp; Sharing</div>
+    <div class="menu-item"><div class="item-name">Aperitif Platter</div><div class="item-price">€15.00</div></div>
+    <div class="menu-item"><div class="item-name">House-made Tuna Rillette</div><div class="item-price">€9.00</div></div>
+    <div class="menu-item"><div class="item-name">Calamari Fritters (×6)</div><div class="item-price">€7.00</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Cancale Oysters</div>
+    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">€11.00</div></div>
+    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">€15.00</div></div>
+    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">€19.00</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Mussels &amp; Fries</div>
+    <div class="menu-item"><div class="item-name">Marinière <span class="item-sub">white wine &amp; parsley</span></div><div class="item-price">€16.00</div></div>
+    <div class="menu-item"><div class="item-name">Crème <span class="item-sub">cream sauce</span></div><div class="item-price">€18.00</div></div>
+    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">€19.50</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Main Courses</div>
+    <div class="menu-item"><div class="item-name">Beef Carpaccio <span class="item-sub">* French beef · fries</span></div><div class="item-price">€17.00</div></div>
+    <div class="menu-item"><div class="item-name">Grilled King Prawns <span class="item-sub">rice</span></div><div class="item-price">€23.00</div></div>
+    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">€17.00</div></div>
+    <div class="menu-item"><div class="item-name">Breton Galette <span class="item-sub">complete · salad</span></div><div class="item-price">€13.00</div></div>
+    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">fries · salad</span></div><div class="item-price">€18.50</div></div>
+    <div class="menu-item"><div class="item-name">Flank Steak &amp; Shallot Fondue <span class="item-sub">fries · salad</span></div><div class="item-price">€23.00</div></div>
+    <div class="menu-item"><div class="item-name">Caesar Salad</div><div class="item-price">€17.00</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Desserts</div>
+    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">ice cream · whipped cream</span></div><div class="item-price">€9.00</div></div>
+    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">vanilla ice cream · whipped cream</span></div><div class="item-price">€9.00</div></div>
+    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">€9.00</div></div>
+    <div class="menu-item"><div class="item-name">Gourmet Coffee</div><div class="item-price">€9.00</div></div>
+    <div class="menu-item"><div class="item-name">Gourmet Tea</div><div class="item-price">€10.95</div></div>
+    <div class="menu-item"><div class="item-name">Ice Cream Sundae <span class="item-sub">from</span></div><div class="item-price">€7.50</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Ice Cream</div>
+    <div class="menu-item"><div class="item-name">1 scoop</div><div class="item-price">€3.00</div></div>
+    <div class="menu-item"><div class="item-name">2 scoops</div><div class="item-price">€5.00</div></div>
+    <div class="menu-item"><div class="item-name">3 scoops</div><div class="item-price">€7.00</div></div>
+    <div class="menu-item"><div class="item-name">Extra whipped cream</div><div class="item-price">€1.00</div></div>
+    <p class="flavors">Vanilla · Chocolate · Rum &amp; Raisin · Blackcurrant · Lemon · Strawberry · Mint Chocolate · Salted Caramel</p>
+  </div>
+  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — French Beef Certified</div></div>
+</main>
+</div>
+
+<div id="menu-de" class="menu-page">
+<main>
+  <div class="menu-section">
+    <div class="section-title">Vorspeisen &amp; zum Teilen</div>
+    <div class="menu-item"><div class="item-name">Aperitif-Platte</div><div class="item-price">15,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Hausgemachte Thunfisch-Rillette</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Tintenfisch-Krapfen (×6)</div><div class="item-price">7,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Austern aus Cancale</div>
+    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">11,00 €</div></div>
+    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">15,00 €</div></div>
+    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">19,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Miesmuscheln mit Pommes</div>
+    <div class="menu-item"><div class="item-name">Marinière <span class="item-sub">Weißwein &amp; Petersilie</span></div><div class="item-price">16,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Crème <span class="item-sub">Sahnesauce</span></div><div class="item-price">18,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">19,50 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Hauptgerichte</div>
+    <div class="menu-item"><div class="item-name">Rindfleisch-Carpaccio <span class="item-sub">* franz. Rind · Pommes</span></div><div class="item-price">17,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Gegrillte Riesengarnelen <span class="item-sub">Reis</span></div><div class="item-price">23,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">17,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Bretonische Galette <span class="item-sub">komplett · Salat</span></div><div class="item-price">13,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">Pommes · Salat</span></div><div class="item-price">18,50 €</div></div>
+    <div class="menu-item"><div class="item-name">Flanksteak &amp; Schalotten-Fondue <span class="item-sub">Pommes · Salat</span></div><div class="item-price">23,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Caesar Salat</div><div class="item-price">17,00 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Desserts</div>
+    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">Eiskugel · Schlagsahne</span></div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">Vanilleeis · Schlagsahne</span></div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Gourmand-Kaffee</div><div class="item-price">9,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Gourmand-Tee</div><div class="item-price">10,95 €</div></div>
+    <div class="menu-item"><div class="item-name">Eisbecher <span class="item-sub">ab</span></div><div class="item-price">7,50 €</div></div>
+  </div>
+  <div class="menu-section">
+    <div class="section-title">Eis</div>
+    <div class="menu-item"><div class="item-name">1 Kugel</div><div class="item-price">3,00 €</div></div>
+    <div class="menu-item"><div class="item-name">2 Kugeln</div><div class="item-price">5,00 €</div></div>
+    <div class="menu-item"><div class="item-name">3 Kugeln</div><div class="item-price">7,00 €</div></div>
+    <div class="menu-item"><div class="item-name">Zusatz Schlagsahne</div><div class="item-price">1,00 €</div></div>
+    <p class="flavors">Vanille · Schokolade · Rum-Rosinen · Schwarze Johannisbeere · Zitrone · Erdbeere · Minzschokolade · Gesalzenes Karamell</p>
+  </div>
+  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — Zertifiziertes französisches Rindfleisch</div></div>
+</main>
+</div>
+
+<footer>
+  L'Albatros · Saint-Briac-sur-Mer · Côte d'Émeraude<br>
+  <span style="opacity:0.4">Bretagne · France</span>
+</footer>
+
+<script>
+function switchLang(lang, btn) {
+  document.querySelectorAll('.menu-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('menu-' + lang).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
