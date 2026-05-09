@@ -6,257 +6,350 @@
 <title>L'Albatros — Saint-Briac-sur-Mer</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ocean: #1a4a6b;
-    --deep: #0d2e42;
-    --wave: #2d7aa8;
-    --foam: #e8f4f8;
-    --sand: #d4b896;
-    --sand-light: #f5ede0;
-    --gold: #c4943a;
-    --white: #fdfaf6;
-    --text-dark: #1a1a1a;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--deep); font-family: 'Cormorant Garamond', serif; color: var(--white); min-height: 100vh; overflow-x: hidden; }
-  .ocean-bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 20% 80%, rgba(45,122,168,0.25) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(26,74,107,0.4) 0%, transparent 60%), linear-gradient(180deg, #0d2e42 0%, #1a4a6b 40%, #0d2e42 100%); }
-  .waves { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; z-index: 1; opacity: 0.35; }
-  .waves svg { width: 200%; animation: waveMove 12s linear infinite; }
-  @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .texture { position: fixed; inset: 0; z-index: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 32px 32px; }
-  header { position: relative; z-index: 10; text-align: center; padding: 3rem 1.5rem 2rem; border-bottom: 1px solid rgba(196,148,58,0.3); }
-  .albatros-svg { width: 140px; height: auto; margin-bottom: 1rem; filter: drop-shadow(0 0 20px rgba(196,148,58,0.4)); animation: soar 6s ease-in-out infinite; }
-  @keyframes soar { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
-  .restaurant-name { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 5rem); font-weight: 700; letter-spacing: 0.05em; color: var(--white); text-shadow: 0 2px 30px rgba(196,148,58,0.5); line-height: 1; }
-  .restaurant-name span { font-style: italic; color: var(--gold); }
-  .location { font-family: 'Josefin Sans', sans-serif; font-size: 0.75rem; font-weight: 200; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sand); margin-top: 0.6rem; opacity: 0.8; }
-  .divider-gold { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1.2rem auto; }
-  .lang-bar { position: relative; z-index: 10; display: flex; justify-content: center; gap: 0.5rem; padding: 1.2rem 1rem; background: rgba(13,46,66,0.7); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(196,148,58,0.2); }
-  .lang-btn { font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.5rem 1.4rem; border: 1px solid rgba(196,148,58,0.4); background: transparent; color: var(--sand); cursor: pointer; transition: all 0.3s ease; border-radius: 2px; }
-  .lang-btn:hover, .lang-btn.active { background: var(--gold); border-color: var(--gold); color: var(--deep); font-weight: 400; }
-  .lang-btn .flag { font-size: 1rem; margin-right: 0.4rem; }
-  .menu-page { display: none; }
-  .menu-page.active { display: block; }
-  main { position: relative; z-index: 10; max-width: 700px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
-  .menu-section { margin-bottom: 2.5rem; animation: fadeUp 0.5s ease forwards; opacity: 0; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  .menu-section:nth-child(1) { animation-delay: 0.05s; }
-  .menu-section:nth-child(2) { animation-delay: 0.1s; }
-  .menu-section:nth-child(3) { animation-delay: 0.15s; }
-  .menu-section:nth-child(4) { animation-delay: 0.2s; }
-  .menu-section:nth-child(5) { animation-delay: 0.25s; }
-  .menu-section:nth-child(6) { animation-delay: 0.3s; }
-  .menu-section:nth-child(7) { animation-delay: 0.35s; }
-  .section-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(196,148,58,0.25); display: flex; align-items: center; gap: 0.6rem; }
-  .section-title::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
-  .menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px dashed rgba(255,255,255,0.07); transition: background 0.2s; }
-  .menu-item:last-child { border-bottom: none; }
-  .menu-item:hover { background: rgba(196,148,58,0.05); border-radius: 4px; padding-left: 6px; }
-  .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: var(--white); flex: 1; line-height: 1.3; }
-  .item-sub { font-size: 0.8rem; color: rgba(255,255,255,0.45); font-style: italic; display: block; margin-top: 0.1rem; }
-  .item-price { font-family: 'Josefin Sans', sans-serif; font-size: 0.88rem; font-weight: 300; color: var(--sand); white-space: nowrap; letter-spacing: 0.05em; }
-  .flavors { font-size: 0.78rem; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 0.25rem; line-height: 1.5; }
-  footer { position: relative; z-index: 10; text-align: center; padding: 2rem 1rem; border-top: 1px solid rgba(196,148,58,0.2); font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
-  .vbf-badge { display: inline-block; border: 1px solid rgba(196,148,58,0.4); color: var(--gold); font-size: 0.65rem; letter-spacing: 0.15em; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1rem; }
+:root{--deep:#0d2e42;--ocean:#1a4a6b;--wave:#2d7aa8;--sand:#d4b896;--gold:#c4943a;--white:#fdfaf6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--deep);font-family:'Cormorant Garamond',serif;color:var(--white);min-height:100vh;overflow-x:hidden;}
+.ocean-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 80%,rgba(45,122,168,.25) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(26,74,107,.4) 0%,transparent 60%),linear-gradient(180deg,#0d2e42 0%,#1a4a6b 40%,#0d2e42 100%);}
+.texture{position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;}
+.waves{position:fixed;bottom:0;left:0;right:0;height:100px;z-index:1;opacity:.3;}
+.waves svg{width:200%;animation:waveMove 12s linear infinite;}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:relative;z-index:10;text-align:center;padding:2.5rem 1.5rem 1.5rem;border-bottom:1px solid rgba(196,148,58,.3);}
+.albatros-svg{width:110px;margin-bottom:.8rem;filter:drop-shadow(0 0 20px rgba(196,148,58,.4));animation:soar 6s ease-in-out infinite;}
+@keyframes soar{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.restaurant-name{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,8vw,4.5rem);font-weight:700;color:var(--white);text-shadow:0 2px 30px rgba(196,148,58,.5);line-height:1;}
+.restaurant-name span{font-style:italic;color:var(--gold);}
+.location{font-family:'Josefin Sans',sans-serif;font-size:.72rem;font-weight:200;letter-spacing:.35em;text-transform:uppercase;color:var(--sand);margin-top:.5rem;opacity:.8;}
+.divider-gold{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem auto;}
+.lang-bar{position:relative;z-index:10;display:flex;justify-content:center;gap:.5rem;padding:1rem;background:rgba(13,46,66,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(196,148,58,.2);}
+.lang-btn{font-family:'Josefin Sans',sans-serif;font-size:.68rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;padding:.45rem 1.2rem;border:1px solid rgba(196,148,58,.4);background:transparent;color:var(--sand);cursor:pointer;transition:all .3s;border-radius:2px;}
+.lang-btn.active,.lang-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:400;}
+.menu-page{display:none;}.menu-page.active{display:block;}
+main{position:relative;z-index:10;max-width:680px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.menu-section{margin-bottom:2.2rem;animation:fadeUp .4s ease forwards;opacity:0;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.menu-section:nth-child(1){animation-delay:.05s}.menu-section:nth-child(2){animation-delay:.1s}
+.menu-section:nth-child(3){animation-delay:.15s}.menu-section:nth-child(4){animation-delay:.2s}
+.menu-section:nth-child(5){animation-delay:.25s}.menu-section:nth-child(6){animation-delay:.3s}
+.section-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--gold);margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid rgba(196,148,58,.25);display:flex;align-items:center;gap:.5rem;}
+.section-title::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.07);}
+.menu-item:last-child{border-bottom:none;}
+.item-name{font-size:1rem;color:var(--white);flex:1;line-height:1.3;}
+.item-sub{font-size:.78rem;color:rgba(255,255,255,.4);font-style:italic;display:block;}
+.item-price{font-family:'Josefin Sans',sans-serif;font-size:.85rem;font-weight:300;color:var(--sand);white-space:nowrap;}
+.vbf-badge{display:inline-block;border:1px solid rgba(196,148,58,.4);color:var(--gold);font-size:.62rem;letter-spacing:.15em;padding:.28rem .7rem;border-radius:2px;}
+.admin-trigger{position:fixed;bottom:1.2rem;right:1.2rem;z-index:100;width:44px;height:44px;border-radius:50%;background:rgba(13,46,66,.85);border:1px solid rgba(196,148,58,.35);color:var(--gold);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all .3s;}
+.admin-trigger:hover{background:var(--gold);color:var(--deep);}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(13,46,66,.95);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:1.5rem;}
+.overlay.show{display:flex;}
+.login-box{background:rgba(255,255,255,.04);border:1px solid rgba(196,148,58,.3);border-radius:12px;padding:2rem 1.8rem;max-width:320px;width:100%;text-align:center;}
+.login-box h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--gold);margin-bottom:.3rem;}
+.login-box p{font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1.5rem;}
+.login-box input{width:100%;padding:.7rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(196,148,58,.3);border-radius:4px;color:var(--white);font-family:'Josefin Sans',sans-serif;font-size:.9rem;letter-spacing:.15em;text-align:center;outline:none;margin-bottom:1rem;}
+.login-box input:focus{border-color:var(--gold);}
+.btn-gold{width:100%;padding:.75rem;background:var(--gold);border:none;border-radius:4px;color:var(--deep);font-family:'Josefin Sans',sans-serif;font-size:.7rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-gold:hover{background:#d4a445;}
+.btn-outline{width:100%;padding:.6rem;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:4px;color:rgba(255,255,255,.4);font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:.6rem;transition:all .3s;}
+.btn-outline:hover{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.7);}
+.error-msg{color:#e07070;font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.1em;margin-bottom:.8rem;display:none;}
+.admin-panel{position:fixed;inset:0;z-index:300;background:#0a1f2e;overflow-y:auto;display:none;}
+.admin-panel.show{display:block;}
+.admin-header{background:rgba(13,46,66,.95);border-bottom:1px solid rgba(196,148,58,.3);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);}
+.admin-header h2{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1.3rem;}
+.close-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:.4rem .9rem;border-radius:4px;font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.15em;cursor:pointer;transition:all .2s;}
+.close-btn:hover{border-color:var(--gold);color:var(--gold);}
+.admin-body{max-width:700px;margin:0 auto;padding:1.5rem;}
+.lang-tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;}
+.lang-tab{font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem 1rem;border:1px solid rgba(196,148,58,.3);background:transparent;color:rgba(196,148,58,.6);cursor:pointer;border-radius:3px;transition:all .2s;}
+.lang-tab.active{background:var(--gold);color:var(--deep);border-color:var(--gold);}
+.lang-editor{display:none;}.lang-editor.active{display:block;}
+.section-editor{background:rgba(255,255,255,.03);border:1px solid rgba(196,148,58,.2);border-radius:8px;margin-bottom:1rem;overflow:hidden;}
+.section-hdr{padding:.8rem 1.2rem;background:rgba(196,148,58,.08);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.section-hdr span{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1rem;}
+.section-hdr .arr{color:var(--gold);font-size:.8rem;transition:transform .2s;}
+.section-hdr.open .arr{transform:rotate(180deg);}
+.section-body{padding:1rem 1.2rem;display:none;}.section-body.open{display:block;}
+.field-label{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.3rem;}
+.sec-title-input{width:100%;padding:.5rem .7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;color:var(--white);font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;outline:none;margin-bottom:.8rem;}
+.sec-title-input:focus{border-color:var(--gold);}
+.item-row{display:grid;grid-template-columns:1fr auto;gap:.5rem;margin-bottom:.6rem;align-items:start;}
+.item-inputs{display:flex;flex-direction:column;gap:.3rem;}
+.item-inputs input{width:100%;padding:.5rem .7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;color:var(--white);font-family:'Cormorant Garamond',serif;font-size:.95rem;outline:none;}
+.item-inputs input:focus{border-color:var(--gold);}
+.item-inputs input.sub{font-size:.8rem;color:rgba(255,255,255,.5);font-style:italic;}
+.price-wrap{display:flex;flex-direction:column;gap:.3rem;align-items:flex-end;}
+.price-wrap input{width:90px;padding:.5rem .7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;color:var(--sand);font-family:'Josefin Sans',sans-serif;font-size:.82rem;outline:none;text-align:right;}
+.price-wrap input:focus{border-color:var(--gold);}
+.del-btn{width:32px;height:32px;background:transparent;border:1px solid rgba(255,80,80,.3);color:rgba(255,100,100,.6);border-radius:4px;cursor:pointer;font-size:.9rem;transition:all .2s;flex-shrink:0;}
+.del-btn:hover{background:rgba(255,80,80,.15);border-color:rgba(255,80,80,.6);color:#ff6060;}
+.add-item-btn{font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .9rem;background:transparent;border:1px dashed rgba(196,148,58,.4);color:rgba(196,148,58,.7);cursor:pointer;border-radius:4px;margin-top:.4rem;transition:all .2s;display:block;}
+.add-item-btn:hover{border-color:var(--gold);color:var(--gold);}
+.save-bar{position:sticky;bottom:0;background:rgba(10,31,46,.95);border-top:1px solid rgba(196,148,58,.3);padding:1rem 1.5rem;display:flex;gap:.8rem;backdrop-filter:blur(8px);}
+.save-btn{flex:1;padding:.8rem;background:var(--gold);border:none;border-radius:4px;color:var(--deep);font-family:'Josefin Sans',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.save-btn:hover{background:#d4a445;}
+.reset-btn{padding:.8rem 1.2rem;background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:rgba(255,255,255,.4);font-family:'Josefin Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.reset-btn:hover{border-color:rgba(255,80,80,.4);color:rgba(255,100,100,.7);}
+.saved-msg{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:rgba(50,180,100,.9);color:white;padding:.6rem 1.5rem;border-radius:20px;font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:.15em;z-index:400;display:none;backdrop-filter:blur(8px);}
+footer{position:relative;z-index:10;text-align:center;padding:1.5rem 1rem;border-top:1px solid rgba(196,148,58,.15);font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;color:rgba(255,255,255,.2);text-transform:uppercase;}
 </style>
 </head>
 <body>
-<div class="ocean-bg"></div>
-<div class="texture"></div>
-<div class="waves">
-  <svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,60 C150,100 350,0 600,60 C850,120 1050,20 1200,60 L1200,120 L0,120 Z" fill="rgba(45,122,168,0.6)"/>
-    <path d="M0,80 C200,40 400,110 600,80 C800,50 1000,90 1200,70 L1200,120 L0,120 Z" fill="rgba(26,74,107,0.5)"/>
-  </svg>
-</div>
+<div class="ocean-bg"></div><div class="texture"></div>
+<div class="waves"><svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+<path d="M0,60 C150,100 350,0 600,60 C850,120 1050,20 1200,60 L1200,120 L0,120 Z" fill="rgba(45,122,168,.5)"/>
+<path d="M0,80 C200,40 400,110 600,80 C800,50 1000,90 1200,70 L1200,120 L0,120 Z" fill="rgba(26,74,107,.4)"/>
+</svg></div>
+
 <header>
-  <svg class="albatros-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="100" cy="55" rx="28" ry="12" fill="white" opacity="0.95"/>
-    <path d="M72,52 C55,40 20,35 2,42 C18,44 40,50 60,55 Z" fill="white" opacity="0.9"/>
-    <path d="M72,55 C55,52 20,52 2,50 C18,52 40,56 62,58 Z" fill="rgba(255,255,255,0.5)"/>
-    <path d="M128,52 C145,40 180,35 198,42 C182,44 160,50 140,55 Z" fill="white" opacity="0.9"/>
-    <path d="M128,55 C145,52 180,52 198,50 C182,52 160,56 138,58 Z" fill="rgba(255,255,255,0.5)"/>
-    <ellipse cx="100" cy="44" rx="10" ry="8" fill="white"/>
-    <path d="M110,44 L122,47 L110,50 Z" fill="#c4943a"/>
-    <circle cx="105" cy="43" r="2" fill="#1a4a6b"/>
-    <circle cx="105" cy="43" r="0.8" fill="white"/>
-    <path d="M72,60 C80,68 90,70 100,67 C90,65 78,63 72,60 Z" fill="white" opacity="0.7"/>
-  </svg>
-  <h1 class="restaurant-name">L'<span>Albatros</span></h1>
-  <div class="location">⚓ Saint-Briac-sur-Mer · Côte d'Émeraude · Bretagne</div>
-  <div class="divider-gold"></div>
+<svg class="albatros-svg" viewBox="0 0 200 100">
+<ellipse cx="100" cy="55" rx="28" ry="12" fill="white" opacity=".95"/>
+<path d="M72,52 C55,40 20,35 2,42 C18,44 40,50 60,55 Z" fill="white" opacity=".9"/>
+<path d="M72,55 C55,52 20,52 2,50 C18,52 40,56 62,58 Z" fill="rgba(255,255,255,.4)"/>
+<path d="M128,52 C145,40 180,35 198,42 C182,44 160,50 140,55 Z" fill="white" opacity=".9"/>
+<path d="M128,55 C145,52 180,52 198,50 C182,52 160,56 138,58 Z" fill="rgba(255,255,255,.4)"/>
+<ellipse cx="100" cy="44" rx="10" ry="8" fill="white"/>
+<path d="M110,44 L122,47 L110,50 Z" fill="#c4943a"/>
+<circle cx="105" cy="43" r="2" fill="#1a4a6b"/>
+<circle cx="105" cy="43" r=".8" fill="white"/>
+<path d="M72,60 C80,68 90,70 100,67 C90,65 78,63 72,60 Z" fill="white" opacity=".6"/>
+</svg>
+<h1 class="restaurant-name">L'<span>Albatros</span></h1>
+<div class="location">⚓ Saint-Briac-sur-Mer · Côte d'Émeraude · Bretagne</div>
+<div class="divider-gold"></div>
 </header>
+
 <div class="lang-bar">
-  <button class="lang-btn active" onclick="switchLang('fr',this)"><span class="flag">🇫🇷</span> Français</button>
-  <button class="lang-btn" onclick="switchLang('en',this)"><span class="flag">🇬🇧</span> English</button>
-  <button class="lang-btn" onclick="switchLang('de',this)"><span class="flag">🇩🇪</span> Deutsch</button>
+<button class="lang-btn active" onclick="switchLang('fr',this)">🇫🇷 Français</button>
+<button class="lang-btn" onclick="switchLang('en',this)">🇬🇧 English</button>
+<button class="lang-btn" onclick="switchLang('de',this)">🇩🇪 Deutsch</button>
 </div>
 
-<div id="menu-fr" class="menu-page active">
-<main>
-  <div class="menu-section">
-    <div class="section-title">À partager</div>
-    <div class="menu-item"><div class="item-name">Assiette Apéro</div><div class="item-price">15,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Rillette de Thon Maison</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Beignets de Calamars (×6)</div><div class="item-price">7,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Huîtres de Cancale</div>
-    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">11,00 €</div></div>
-    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">15,00 €</div></div>
-    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">19,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Moules Frites</div>
-    <div class="menu-item"><div class="item-name">Marinière</div><div class="item-price">16,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Crème</div><div class="item-price">18,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">19,50 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Plats</div>
-    <div class="menu-item"><div class="item-name">Carpaccio de Bœuf <span class="item-sub">* VBF · frites</span></div><div class="item-price">17,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Gambas à la Plancha <span class="item-sub">riz</span></div><div class="item-price">23,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">17,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Galette Complète <span class="item-sub">salade</span></div><div class="item-price">13,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">frites · salade</span></div><div class="item-price">18,50 €</div></div>
-    <div class="menu-item"><div class="item-name">Bavette Fondue d'Échalote <span class="item-sub">frites · salade</span></div><div class="item-price">23,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Salade Caesar</div><div class="item-price">17,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Desserts</div>
-    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">boule de glace · chantilly</span></div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">glace vanille · chantilly</span></div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Café Gourmand</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Thé Gourmand</div><div class="item-price">10,95 €</div></div>
-    <div class="menu-item"><div class="item-name">Coupes Glacées <span class="item-sub">à partir de</span></div><div class="item-price">7,50 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Glaces</div>
-    <div class="menu-item"><div class="item-name">1 boule</div><div class="item-price">3,00 €</div></div>
-    <div class="menu-item"><div class="item-name">2 boules</div><div class="item-price">5,00 €</div></div>
-    <div class="menu-item"><div class="item-name">3 boules</div><div class="item-price">7,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Supplément Chantilly</div><div class="item-price">1,00 €</div></div>
-    <p class="flavors">Vanille · Chocolat · Rhum-Raisins · Cassis · Citron · Fraise · Menthe Chocolat · Caramel Beurre Salé</p>
-  </div>
-  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — Viande Bovine Française</div></div>
-</main>
+<div id="menu-fr" class="menu-page active"><main id="render-fr"></main></div>
+<div id="menu-en" class="menu-page"><main id="render-en"></main></div>
+<div id="menu-de" class="menu-page"><main id="render-de"></main></div>
+
+<footer>L'Albatros · Saint-Briac-sur-Mer · Côte d'Émeraude · Bretagne</footer>
+<button class="admin-trigger" onclick="showLogin()" title="Administration">⚙</button>
+
+<!-- LOGIN -->
+<div class="overlay" id="loginOverlay">
+<div class="login-box">
+<h2>Administration</h2>
+<p>L'Albatros · Accès réservé</p>
+<div class="error-msg" id="loginError">Mot de passe incorrect</div>
+<input type="password" id="pwInput" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')checkPw()"/>
+<button class="btn-gold" onclick="checkPw()">Accéder</button>
+<button class="btn-outline" onclick="closeLogin()">Annuler</button>
+</div>
 </div>
 
-<div id="menu-en" class="menu-page">
-<main>
-  <div class="menu-section">
-    <div class="section-title">Starters &amp; Sharing</div>
-    <div class="menu-item"><div class="item-name">Aperitif Platter</div><div class="item-price">€15.00</div></div>
-    <div class="menu-item"><div class="item-name">House-made Tuna Rillette</div><div class="item-price">€9.00</div></div>
-    <div class="menu-item"><div class="item-name">Calamari Fritters (×6)</div><div class="item-price">€7.00</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Cancale Oysters</div>
-    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">€11.00</div></div>
-    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">€15.00</div></div>
-    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">€19.00</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Mussels &amp; Fries</div>
-    <div class="menu-item"><div class="item-name">Marinière <span class="item-sub">white wine &amp; parsley</span></div><div class="item-price">€16.00</div></div>
-    <div class="menu-item"><div class="item-name">Crème <span class="item-sub">cream sauce</span></div><div class="item-price">€18.00</div></div>
-    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">€19.50</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Main Courses</div>
-    <div class="menu-item"><div class="item-name">Beef Carpaccio <span class="item-sub">* French beef · fries</span></div><div class="item-price">€17.00</div></div>
-    <div class="menu-item"><div class="item-name">Grilled King Prawns <span class="item-sub">rice</span></div><div class="item-price">€23.00</div></div>
-    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">€17.00</div></div>
-    <div class="menu-item"><div class="item-name">Breton Galette <span class="item-sub">complete · salad</span></div><div class="item-price">€13.00</div></div>
-    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">fries · salad</span></div><div class="item-price">€18.50</div></div>
-    <div class="menu-item"><div class="item-name">Flank Steak &amp; Shallot Fondue <span class="item-sub">fries · salad</span></div><div class="item-price">€23.00</div></div>
-    <div class="menu-item"><div class="item-name">Caesar Salad</div><div class="item-price">€17.00</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Desserts</div>
-    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">ice cream · whipped cream</span></div><div class="item-price">€9.00</div></div>
-    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">vanilla ice cream · whipped cream</span></div><div class="item-price">€9.00</div></div>
-    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">€9.00</div></div>
-    <div class="menu-item"><div class="item-name">Gourmet Coffee</div><div class="item-price">€9.00</div></div>
-    <div class="menu-item"><div class="item-name">Gourmet Tea</div><div class="item-price">€10.95</div></div>
-    <div class="menu-item"><div class="item-name">Ice Cream Sundae <span class="item-sub">from</span></div><div class="item-price">€7.50</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Ice Cream</div>
-    <div class="menu-item"><div class="item-name">1 scoop</div><div class="item-price">€3.00</div></div>
-    <div class="menu-item"><div class="item-name">2 scoops</div><div class="item-price">€5.00</div></div>
-    <div class="menu-item"><div class="item-name">3 scoops</div><div class="item-price">€7.00</div></div>
-    <div class="menu-item"><div class="item-name">Extra whipped cream</div><div class="item-price">€1.00</div></div>
-    <p class="flavors">Vanilla · Chocolate · Rum &amp; Raisin · Blackcurrant · Lemon · Strawberry · Mint Chocolate · Salted Caramel</p>
-  </div>
-  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — French Beef Certified</div></div>
-</main>
+<!-- ADMIN -->
+<div class="admin-panel" id="adminPanel">
+<div class="admin-header">
+<h2>✦ Modifier la carte</h2>
+<button class="close-btn" onclick="closeAdmin()">✕ Fermer</button>
 </div>
-
-<div id="menu-de" class="menu-page">
-<main>
-  <div class="menu-section">
-    <div class="section-title">Vorspeisen &amp; zum Teilen</div>
-    <div class="menu-item"><div class="item-name">Aperitif-Platte</div><div class="item-price">15,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Hausgemachte Thunfisch-Rillette</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Tintenfisch-Krapfen (×6)</div><div class="item-price">7,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Austern aus Cancale</div>
-    <div class="menu-item"><div class="item-name">×6</div><div class="item-price">11,00 €</div></div>
-    <div class="menu-item"><div class="item-name">×9</div><div class="item-price">15,00 €</div></div>
-    <div class="menu-item"><div class="item-name">×12</div><div class="item-price">19,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Miesmuscheln mit Pommes</div>
-    <div class="menu-item"><div class="item-name">Marinière <span class="item-sub">Weißwein &amp; Petersilie</span></div><div class="item-price">16,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Crème <span class="item-sub">Sahnesauce</span></div><div class="item-price">18,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Curry</div><div class="item-price">19,50 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Hauptgerichte</div>
-    <div class="menu-item"><div class="item-name">Rindfleisch-Carpaccio <span class="item-sub">* franz. Rind · Pommes</span></div><div class="item-price">17,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Gegrillte Riesengarnelen <span class="item-sub">Reis</span></div><div class="item-price">23,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Fish &amp; Chips</div><div class="item-price">17,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Bretonische Galette <span class="item-sub">komplett · Salat</span></div><div class="item-price">13,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Burger <span class="item-sub">Pommes · Salat</span></div><div class="item-price">18,50 €</div></div>
-    <div class="menu-item"><div class="item-name">Flanksteak &amp; Schalotten-Fondue <span class="item-sub">Pommes · Salat</span></div><div class="item-price">23,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Caesar Salat</div><div class="item-price">17,00 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Desserts</div>
-    <div class="menu-item"><div class="item-name">Brownie <span class="item-sub">Eiskugel · Schlagsahne</span></div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Tarte Tatin <span class="item-sub">Vanilleeis · Schlagsahne</span></div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Profiteroles</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Gourmand-Kaffee</div><div class="item-price">9,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Gourmand-Tee</div><div class="item-price">10,95 €</div></div>
-    <div class="menu-item"><div class="item-name">Eisbecher <span class="item-sub">ab</span></div><div class="item-price">7,50 €</div></div>
-  </div>
-  <div class="menu-section">
-    <div class="section-title">Eis</div>
-    <div class="menu-item"><div class="item-name">1 Kugel</div><div class="item-price">3,00 €</div></div>
-    <div class="menu-item"><div class="item-name">2 Kugeln</div><div class="item-price">5,00 €</div></div>
-    <div class="menu-item"><div class="item-name">3 Kugeln</div><div class="item-price">7,00 €</div></div>
-    <div class="menu-item"><div class="item-name">Zusatz Schlagsahne</div><div class="item-price">1,00 €</div></div>
-    <p class="flavors">Vanille · Schokolade · Rum-Rosinen · Schwarze Johannisbeere · Zitrone · Erdbeere · Minzschokolade · Gesalzenes Karamell</p>
-  </div>
-  <div style="text-align:center;margin-top:2rem;"><div class="vbf-badge">★ VBF — Zertifiziertes französisches Rindfleisch</div></div>
-</main>
+<div class="admin-body" id="adminBody"></div>
+<div class="save-bar">
+<button class="save-btn" onclick="saveMenu()">✓ Enregistrer</button>
+<button class="reset-btn" onclick="resetMenu()">↺ Réinitialiser</button>
 </div>
-
-<footer>
-  L'Albatros · Saint-Briac-sur-Mer · Côte d'Émeraude<br>
-  <span style="opacity:0.4">Bretagne · France</span>
-</footer>
+</div>
+<div class="saved-msg" id="savedMsg">✓ Carte mise à jour !</div>
 
 <script>
-function switchLang(lang, btn) {
-  document.querySelectorAll('.menu-page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('menu-' + lang).classList.add('active');
-  btn.classList.add('active');
+const PW = "albatros35800";
+const DEFAULT = {
+fr:[
+{title:"À partager",items:[
+{n:"Assiette Apéro",s:"",p:"15,00 €"},
+{n:"Rillette de Thon Maison",s:"",p:"9,00 €"},
+{n:"Beignets de Calamars (×6)",s:"",p:"7,00 €"}]},
+{title:"Huîtres de Cancale",items:[
+{n:"×6",s:"",p:"11,00 €"},{n:"×9",s:"",p:"15,00 €"},{n:"×12",s:"",p:"19,00 €"}]},
+{title:"Moules Frites",items:[
+{n:"Marinière",s:"",p:"16,00 €"},{n:"Crème",s:"",p:"18,00 €"},{n:"Curry",s:"",p:"19,50 €"}]},
+{title:"Plats",items:[
+{n:"Carpaccio de Bœuf",s:"* VBF · frites",p:"17,00 €"},
+{n:"Gambas à la Plancha",s:"riz",p:"23,00 €"},
+{n:"Fish & Chips",s:"",p:"17,00 €"},
+{n:"Galette Complète",s:"salade",p:"13,00 €"},
+{n:"Burger",s:"frites · salade",p:"18,50 €"},
+{n:"Bavette Fondue d'Échalote",s:"frites · salade",p:"23,00 €"},
+{n:"Salade Caesar",s:"",p:"17,00 €"}]},
+{title:"Desserts",items:[
+{n:"Brownie",s:"boule de glace · chantilly",p:"9,00 €"},
+{n:"Tarte Tatin",s:"glace vanille · chantilly",p:"9,00 €"},
+{n:"Profiteroles",s:"",p:"9,00 €"},
+{n:"Café Gourmand",s:"",p:"9,00 €"},
+{n:"Thé Gourmand",s:"",p:"10,95 €"},
+{n:"Coupes Glacées",s:"à partir de",p:"7,50 €"}]},
+{title:"Glaces",items:[
+{n:"1 boule",s:"",p:"3,00 €"},{n:"2 boules",s:"",p:"5,00 €"},{n:"3 boules",s:"",p:"7,00 €"},
+{n:"Supplément Chantilly",s:"",p:"1,00 €"},
+{n:"Vanille · Chocolat · Rhum-Raisins · Cassis · Citron · Fraise · Menthe Chocolat · Caramel Beurre Salé",s:"flavors",p:""}]}
+],
+en:[
+{title:"Starters & Sharing",items:[
+{n:"Aperitif Platter",s:"",p:"€15.00"},
+{n:"House-made Tuna Rillette",s:"",p:"€9.00"},
+{n:"Calamari Fritters (×6)",s:"",p:"€7.00"}]},
+{title:"Cancale Oysters",items:[
+{n:"×6",s:"",p:"€11.00"},{n:"×9",s:"",p:"€15.00"},{n:"×12",s:"",p:"€19.00"}]},
+{title:"Mussels & Fries",items:[
+{n:"Marinière",s:"white wine & parsley",p:"€16.00"},
+{n:"Crème",s:"cream sauce",p:"€18.00"},
+{n:"Curry",s:"",p:"€19.50"}]},
+{title:"Main Courses",items:[
+{n:"Beef Carpaccio",s:"* French beef · fries",p:"€17.00"},
+{n:"Grilled King Prawns",s:"rice",p:"€23.00"},
+{n:"Fish & Chips",s:"",p:"€17.00"},
+{n:"Breton Galette",s:"complete · salad",p:"€13.00"},
+{n:"Burger",s:"fries · salad",p:"€18.50"},
+{n:"Flank Steak & Shallot Fondue",s:"fries · salad",p:"€23.00"},
+{n:"Caesar Salad",s:"",p:"€17.00"}]},
+{title:"Desserts",items:[
+{n:"Brownie",s:"ice cream · whipped cream",p:"€9.00"},
+{n:"Tarte Tatin",s:"vanilla ice cream · whipped cream",p:"€9.00"},
+{n:"Profiteroles",s:"",p:"€9.00"},
+{n:"Gourmet Coffee",s:"",p:"€9.00"},
+{n:"Gourmet Tea",s:"",p:"€10.95"},
+{n:"Ice Cream Sundae",s:"from",p:"€7.50"}]},
+{title:"Ice Cream",items:[
+{n:"1 scoop",s:"",p:"€3.00"},{n:"2 scoops",s:"",p:"€5.00"},{n:"3 scoops",s:"",p:"€7.00"},
+{n:"Extra whipped cream",s:"",p:"€1.00"},
+{n:"Vanilla · Chocolate · Rum & Raisin · Blackcurrant · Lemon · Strawberry · Mint Chocolate · Salted Caramel",s:"flavors",p:""}]}
+],
+de:[
+{title:"Vorspeisen & zum Teilen",items:[
+{n:"Aperitif-Platte",s:"",p:"15,00 €"},
+{n:"Hausgemachte Thunfisch-Rillette",s:"",p:"9,00 €"},
+{n:"Tintenfisch-Krapfen (×6)",s:"",p:"7,00 €"}]},
+{title:"Austern aus Cancale",items:[
+{n:"×6",s:"",p:"11,00 €"},{n:"×9",s:"",p:"15,00 €"},{n:"×12",s:"",p:"19,00 €"}]},
+{title:"Miesmuscheln mit Pommes",items:[
+{n:"Marinière",s:"Weißwein & Petersilie",p:"16,00 €"},
+{n:"Crème",s:"Sahnesauce",p:"18,00 €"},
+{n:"Curry",s:"",p:"19,50 €"}]},
+{title:"Hauptgerichte",items:[
+{n:"Rindfleisch-Carpaccio",s:"* franz. Rind · Pommes",p:"17,00 €"},
+{n:"Gegrillte Riesengarnelen",s:"Reis",p:"23,00 €"},
+{n:"Fish & Chips",s:"",p:"17,00 €"},
+{n:"Bretonische Galette",s:"komplett · Salat",p:"13,00 €"},
+{n:"Burger",s:"Pommes · Salat",p:"18,50 €"},
+{n:"Flanksteak & Schalotten-Fondue",s:"Pommes · Salat",p:"23,00 €"},
+{n:"Caesar Salat",s:"",p:"17,00 €"}]},
+{title:"Desserts",items:[
+{n:"Brownie",s:"Eiskugel · Schlagsahne",p:"9,00 €"},
+{n:"Tarte Tatin",s:"Vanilleeis · Schlagsahne",p:"9,00 €"},
+{n:"Profiteroles",s:"",p:"9,00 €"},
+{n:"Gourmand-Kaffee",s:"",p:"9,00 €"},
+{n:"Gourmand-Tee",s:"",p:"10,95 €"},
+{n:"Eisbecher",s:"ab",p:"7,50 €"}]},
+{title:"Eis",items:[
+{n:"1 Kugel",s:"",p:"3,00 €"},{n:"2 Kugeln",s:"",p:"5,00 €"},{n:"3 Kugeln",s:"",p:"7,00 €"},
+{n:"Zusatz Schlagsahne",s:"",p:"1,00 €"},
+{n:"Vanille · Schokolade · Rum-Rosinen · Schwarze Johannisbeere · Zitrone · Erdbeere · Minzschokolade · Gesalzenes Karamell",s:"flavors",p:""}]}
+]};
+
+function load(){try{const s=localStorage.getItem('albatros_v3');return s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT));}catch(e){return JSON.parse(JSON.stringify(DEFAULT));}}
+let menu=load(), edit=null, aLang='fr';
+
+function render(){
+['fr','en','de'].forEach(lang=>{
+const c=document.getElementById('render-'+lang);
+c.innerHTML=menu[lang].map((sec,si)=>{
+const items=sec.items.map(it=>{
+if(it.s==='flavors') return `<p style="font-size:.76rem;color:rgba(255,255,255,.38);font-style:italic;margin-top:.2rem;line-height:1.5">${it.n}</p>`;
+return `<div class="menu-item"><div class="item-name">${it.n}${it.s?`<span class="item-sub">${it.s}</span>`:''}</div>${it.p?`<div class="item-price">${it.p}</div>`:''}</div>`;
+}).join('');
+return `<div class="menu-section" style="animation-delay:${si*.05+.05}s"><div class="section-title">${sec.title}</div>${items}</div>`;
+}).join('')+`<div style="text-align:center;margin-top:1.5rem"><div class="vbf-badge">★ VBF — Viande Bovine Française</div></div>`;
+});}
+
+function switchLang(l,btn){
+document.querySelectorAll('.menu-page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+document.getElementById('menu-'+l).classList.add('active');
+btn.classList.add('active');}
+
+function showLogin(){document.getElementById('loginOverlay').classList.add('show');setTimeout(()=>document.getElementById('pwInput').focus(),100);}
+function closeLogin(){document.getElementById('loginOverlay').classList.remove('show');document.getElementById('pwInput').value='';document.getElementById('loginError').style.display='none';}
+function checkPw(){
+if(document.getElementById('pwInput').value===PW){closeLogin();openAdmin();}
+else{document.getElementById('loginError').style.display='block';document.getElementById('pwInput').value='';document.getElementById('pwInput').focus();}}
+
+function openAdmin(){edit=JSON.parse(JSON.stringify(menu));document.getElementById('adminPanel').classList.add('show');renderAdmin();}
+function closeAdmin(){document.getElementById('adminPanel').classList.remove('show');}
+
+function renderAdmin(){
+const b=document.getElementById('adminBody');
+const tabs=['fr','en','de'];
+const flags={fr:'🇫🇷 Français',en:'🇬🇧 English',de:'🇩🇪 Deutsch'};
+b.innerHTML=`<div class="lang-tabs">${tabs.map(l=>`<button class="lang-tab ${l===aLang?'active':''}" onclick="swAdminLang('${l}',this)">${flags[l]}</button>`).join('')}</div>`+
+tabs.map(lang=>`<div class="lang-editor ${lang===aLang?'active':''}" id="ed-${lang}">${edit[lang].map((sec,si)=>`
+<div class="section-editor">
+<div class="section-hdr" onclick="togSec(this)"><span>${sec.title}</span><span class="arr">▼</span></div>
+<div class="section-body">
+<div class="field-label">Titre</div>
+<input class="sec-title-input" value="${sec.title}" oninput="edit['${lang}'][${si}].title=this.value" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+<div class="field-label">Plats</div>
+<div id="ir-${lang}-${si}">${sec.items.map((it,ii)=>itemRow(lang,si,ii,it)).join('')}</div>
+<button class="add-item-btn" onclick="addItem('${lang}',${si})">+ Ajouter un plat</button>
+</div></div>`).join('')}</div>`).join('');
 }
+
+function itemRow(lang,si,ii,it){
+if(it.s==='flavors') return `<div id="ir-${lang}-${si}-${ii}" style="margin-bottom:.6rem;display:flex;gap:.5rem;align-items:center">
+<input value="${it.n}" placeholder="Texte libre (parfums...)" oninput="edit['${lang}'][${si}].items[${ii}].n=this.value" style="flex:1;padding:.5rem .7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;color:rgba(255,255,255,.5);font-style:italic;font-size:.85rem;outline:none" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+<button class="del-btn" onclick="delItem('${lang}',${si},${ii})">✕</button></div>`;
+return `<div id="ir-${lang}-${si}-${ii}" class="item-row">
+<div class="item-inputs">
+<input value="${it.n}" placeholder="Nom du plat" oninput="edit['${lang}'][${si}].items[${ii}].n=this.value" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+<input class="sub" value="${it.s}" placeholder="Description (optionnel)" oninput="edit['${lang}'][${si}].items[${ii}].s=this.value" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+</div>
+<div class="price-wrap">
+<input value="${it.p}" placeholder="Prix" oninput="edit['${lang}'][${si}].items[${ii}].p=this.value" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+<button class="del-btn" onclick="delItem('${lang}',${si},${ii})">✕</button>
+</div></div>`;}
+
+function swAdminLang(l,btn){
+aLang=l;
+document.querySelectorAll('.lang-tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.lang-editor').forEach(e=>e.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('ed-'+l).classList.add('active');}
+
+function togSec(hdr){hdr.classList.toggle('open');hdr.nextElementSibling.classList.toggle('open');}
+
+function addItem(lang,si){
+edit[lang][si].items.push({n:'',s:'',p:''});
+renderAdmin();
+const cont=document.getElementById(`ir-${lang}-${si}`);
+if(cont){const inputs=cont.querySelectorAll('input');if(inputs.length)inputs[inputs.length-2].focus();}
+// Re-open the section
+const eds=document.querySelectorAll(`#ed-${lang} .section-hdr`);
+if(eds[si]){eds[si].classList.add('open');eds[si].nextElementSibling.classList.add('open');}}
+
+function delItem(lang,si,ii){edit[lang][si].items.splice(ii,1);renderAdmin();}
+
+function saveMenu(){
+menu=JSON.parse(JSON.stringify(edit));
+localStorage.setItem('albatros_v3',JSON.stringify(menu));
+render();
+const m=document.getElementById('savedMsg');
+m.style.display='block';
+setTimeout(()=>{m.style.display='none';closeAdmin();},1800);}
+
+function resetMenu(){
+if(confirm('Remettre le menu d\'origine ?')){
+localStorage.removeItem('albatros_v3');
+menu=JSON.parse(JSON.stringify(DEFAULT));
+edit=JSON.parse(JSON.stringify(DEFAULT));
+render();renderAdmin();}}
+
+render();
 </script>
 </body>
 </html>
